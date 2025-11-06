@@ -1,0 +1,47 @@
+.toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.title {
+  font-weight: 500;
+}
+
+.spacer {
+  flex: 1 1 auto;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.actions {
+  display: flex;
+  gap: 4px;
+}
+
+.actions-header {
+  width: 200px;
+}
+
+.error-card {
+  margin: 12px 0;
+}
+
+.error-icon {
+  vertical-align: middle;
+  margin-right: 8px;
+}
+
+.empty-card {
+  margin-top: 16px;
+}
+
+.empty {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  color: rgba(0,0,0,0.6);
+  font-style: italic;
+}

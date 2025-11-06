@@ -1,0 +1,38 @@
+.toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
+.form-card {
+  max-width: 640px;
+  margin: 16px auto;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+}
+
+.error-card {
+  max-width: 640px;
+  margin: 16px auto;
+  display: flex;
+  align-items: center;
+}
+
+.error-icon {
+  vertical-align: middle;
+  margin-right: 8px;
+}
