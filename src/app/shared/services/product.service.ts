@@ -1,7 +1,7 @@
-import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import {Injectable} from '@angular/core';
+import {HttpClient} from '@angular/common/http';
 import {map, Observable} from 'rxjs';
-import { ProductModel } from '../models/product.model';
+import {ProductModel} from '../models/product.model';
 import {environment} from '../../../environments/environment';
 import {ProductListModel} from '../models/product-list/product-list.model';
 
@@ -12,8 +12,8 @@ const baseUrl = environment.urlApi;
 export class ProductService {
   constructor(private http: HttpClient) {}
 
-  list(): Observable<any> {
-    return this.http.get<any>(`${baseUrl}/products?pageNumber=1&pageSize=10`);
+  list(pageNumber: number, pageSize: number): Observable<ProductListModel> {
+    return this.http.get<ProductListModel>(`${baseUrl}/products?pageNumber=${pageNumber}&pageSize=${pageSize}`);
   }
 
   getById(id: string): Observable<ProductModel> {

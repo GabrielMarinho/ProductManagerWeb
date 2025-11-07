@@ -11,6 +11,7 @@ import { MatTableModule } from '@angular/material/table';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { MatDividerModule } from '@angular/material/divider';
 import { MatCardModule } from '@angular/material/card';
+import { MatPaginatorModule, PageEvent } from '@angular/material/paginator';
 
 @Component({
   selector: 'app-product-list',
@@ -24,7 +25,8 @@ import { MatCardModule } from '@angular/material/card';
     MatTableModule,
     MatTooltipModule,
     MatDividerModule,
-    MatCardModule
+    MatCardModule,
+    MatPaginatorModule
   ],
   templateUrl: './product-list.component.html',
   styleUrls: ['./product-list.component.scss']
@@ -34,6 +36,12 @@ export class ProductListComponent implements OnInit {
   error?: string;
   displayedColumns: string[] = ['name', 'idCategory', 'unitCost', 'actions'];
 
+  // Pagination state
+  pageIndex = 0; // zero-based for UI
+  pageSize = 10;
+  totalCount = 0;
+  pageSizeOptions: number[] = [5, 10, 25, 50];
+
   constructor(private productService: ProductService, private router: Router) {}
 
   ngOnInit(): void {
@@ -41,15 +49,24 @@ export class ProductListComponent implements OnInit {
   }
 
   load() {
-    this.productService.list().subscribe({
+    const pageNumber = this.pageIndex + 1; // backend expects 1-based
+    this.productService.list(pageNumber, this.pageSize).subscribe({
       next: (data) => {
         this.products = data.products;
+        // Fallback to current page count if API doesn't send totalCount
+        this.totalCount = data.total ?? (this.pageIndex * this.pageSize + this.products.length);
       },
       error: (err) => {
         this.error = 'Failed to load products';
         console.error(err);
       }
     });
+  }
+
+  onPageChange(event: PageEvent) {
+    this.pageIndex = event.pageIndex;
+    this.pageSize = event.pageSize;
+    this.load();
   }
 
   confirmDelete(p: ProductModel) {
@@ -66,6 +83,8 @@ export class ProductListComponent implements OnInit {
           next: () => {
             Swal.fire('Deleted!', 'Product has been deleted.', 'success');
             this.products = this.products.filter(x => x.identifier !== p.identifier);
+            // Optionally reload to refresh total/page if needed
+            this.load();
           },
           error: (err) => {
             console.error(err);
@@ -74,9 +93,5 @@ export class ProductListComponent implements OnInit {
         });
       }
     });
-  }
-
-  goToDetails(p: ProductModel) {
-    this.router.navigate(['/products', p.identifier]);
   }
 }
